@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced ECE Toolkit 2.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <p class="eyebrow">ELECTRONICS • CALCULATIONS • LEARNING</p>
+    <h1>Advanced ECE Toolkit <span>2.0</span></h1>
+    <p class="sub">A browser-based companion for electronics engineering students</p>
+  </div>
+  <div class="top-actions">
+    <button id="themeBtn" class="btn secondary">🌙 Dark mode</button>
+    <button id="reportBtn" class="btn">Export report / PDF</button>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="nav-title">TOOLBOX</div>
+    <button class="nav active" data-tab="basics">⚡ Basic Calculators</button>
+    <button class="nav" data-tab="digital">🔢 Digital Electronics</button>
+    <button class="nav" data-tab="opamp">📈 Op-Amp</button>
+    <button class="nav" data-tab="filters">🎚️ Filter Design</button>
+    <button class="nav" data-tab="circuits">🔌 Circuit Visualizer</button>
+    <button class="nav" data-tab="converter">📐 Unit Converter</button>
+    <button class="nav" data-tab="components">🧩 Component Database</button>
+    <button class="nav" data-tab="quiz">📝 ECE Quiz</button>
+    <button class="nav" data-tab="history">🕘 History</button>
+    <div class="sidebar-note">
+      Educational tool only. Verify component ratings and designs before building real circuits.
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <section id="basics" class="panel active">
+      <p class="eyebrow">QUICK ENGINEERING TOOLS</p>
+      <h2>Basic Calculators</h2>
+
+      <div class="grid two">
+
+        <article class="card">
+          <h3>Ohm’s Law</h3>
+          <p class="muted">Enter any two known values.</p>
+          <div class="fields">
+            <label>Voltage (V)<input id="ohmV" type="number" step="any"></label>
+            <label>Current (A)<input id="ohmI" type="number" step="any"></label>
+            <label>Resistance (Ω)<input id="ohmR" type="number" step="any"></label>
+          </div>
+          <button class="btn" id="ohmBtn">Calculate</button>
+          <div id="ohmOut" class="result"></div>
+        </article>
+
+        <article class="card">
+          <h3>Series / Parallel Resistance</h3>
+          <label>Resistor values (Ω), comma separated
+            <input id="resValues" placeholder="100, 220, 330">
+          </label>
+          <label>Connection
+            <select id="resMode">
+              <option value="series">Series</option>
+              <option value="parallel">Parallel</option>
+            </select>
+          </label>
+          <button class="btn" id="resBtn">Calculate resistance</button>
+          <div id="resOut" class="result"></div>
+        </article>
+
+        <article class="card">
+          <h3>Reactance Calculator</h3>
+          <div class="fields">
+            <label>Frequency (Hz)
+              <input id="reactF" type="number" value="50">
+            </label>
+            <label>Component
+              <select id="reactType">
+                <option value="L">Inductor</option>
+                <option value="C">Capacitor</option>
+              </select>
+            </label>
+            <label id="reactValueLabel">Inductance (H)
+              <input id="reactValue" type="number" value="0.1">
+            </label>
+          </div>
+          <button class="btn" id="reactBtn">Calculate reactance</button>
+          <div id="reactOut" class="result"></div>
+        </article>
+
+        <article class="card">
+          <h3>RC Time Constant</h3>
+          <div class="fields">
+            <label>Resistance (Ω)<input id="rcR" type="number" value="10000"></label>
+            <label>Capacitance (F)<input id="rcC" type="number" value="0.0001"></label>
+          </div>
+          <button class="btn" id="rcBtn">Calculate τ</button>
+          <div id="rcOut" class="result"></div>
+        </article>
+
+        <article class="card">
+          <h3>LED Series Resistor</h3>
+          <div class="fields">
+            <label>Supply voltage (V)<input id="ledVs" type="number" value="9"></label>
+            <label>LED forward voltage (V)<input id="ledVf" type="number" value="2"></label>
+            <label>LED current (mA)<input id="ledMa" type="number" value="20"></label>
+          </div>
+          <button class="btn" id="ledBtn">Calculate resistor</button>
+          <div id="ledOut" class="result"></div>
+        </article>
+
+        <article class="card">
+          <h3>Resistor Colour Code</h3>
+          <div class="fields">
+            <label>Band 1<select id="band1"></select></label>
+            <label>Band 2<select id="band2"></select></label>
+            <label>Band 3 / multiplier<select id="band3"></select></label>
+            <label>Tolerance<select id="bandTol"></select></label>
+          </div>
+          <button class="btn" id="bandBtn">Decode resistor</button>
+          <div id="bandOut" class="result"></div>
+        </article>
+
+        <article class="card">
+          <h3>Series RLC Calculator</h3>
+          <div class="fields">
+            <label>R (Ω)<input id="rlcR" type="number" value="100"></label>
+            <label>L (H)<input id="rlcL" type="number" value="0.1"></label>
+            <label>C (F)<input id="rlcC" type="number" value="0.0001"></label>
+            <label>Frequency (Hz)<input id="rlcF" type="number" value="50"></label>
+            <label>Supply (V RMS)<input id="rlcV" type="number" value="12"></label>
+          </div>
+          <button class="btn" id="rlcBtn">Calculate RLC</button>
+          <div id="rlcOut" class="result"></div>
+        </article>
+
+        <article class="card">
+          <h3>Signal Generator Preview</h3>
+          <div class="fields">
+            <label>Waveform
+              <select id="waveType">
+                <option value="sine">Sine</option>
+                <option value="square">Square</option>
+                <option value="triangle">Triangle</option>
+              </select>
+            </label>
+            <label>Amplitude<input id="waveAmp" type="number" value="2"></label>
+            <label>Cycles<input id="waveCycles" type="number" value="2"></label>
+          </div>
+          <button class="btn" id="waveBtn">Draw waveform</button>
+          <canvas id="waveCanvas" width="700" height="220"></canvas>
+          <p class="small muted">Visual preview only; this does not generate a physical electrical signal.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="digital" class="panel">
+      <p class="eyebrow">LOGIC AND NUMBER SYSTEMS</p>
+      <h2>Digital Electronics</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>Number System Converter</h3>
+          <label>Enter a number<input id="numInput" placeholder="101101"></label>
+          <label>Input base
+            <select id="numBase">
+              <option value="2">Binary</option>
+              <option value="8">Octal</option>
+              <option value="10" selected>Decimal</option>
+              <option value="16">Hexadecimal</option>
+            </select>
+          </label>
+          <button class="btn" id="numBtn">Convert</button>
+          <div id="numOut" class="result"></div>
+        </article>
+
+        <article class="card">
+          <h3>Boolean Truth Table</h3>
+          <label>Logic operation
+            <select id="logicOp">
+              <option>AND</option>
+              <option>OR</option>
+              <option>XOR</option>
+              <option>NAND</option>
+              <option>NOR</option>
+              <option>XNOR</option>
+            </select>
+          </label>
+          <button class="btn" id="truthBtn">Generate truth table</button>
+          <div id="truthOut" class="result"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="opamp" class="panel">
+      <p class="eyebrow">IDEAL OP-AMP EQUATIONS</p>
+      <h2>Op-Amp Calculator</h2>
+      <article class="card">
+        <label>Configuration
+          <select id="opMode">
+            <option value="inv">Inverting amplifier</option>
+            <option value="noninv">Non-inverting amplifier</option>
+            <option value="sum">Inverting summing amplifier</option>
+          </select>
+        </label>
+        <div class="fields">
+          <label>Rin / R1 (Ω)<input id="opR1" type="number" value="10000"></label>
+          <label>Rf (Ω)<input id="opRf" type="number" value="100000"></label>
+          <label>Input voltage 1 (V)<input id="opV1" type="number" value="0.2"></label>
+          <label id="opV2Label">Input voltage 2 (V)<input id="opV2" type="number" value="0.1"></label>
+          <label id="opR2Label">R2 (Ω)<input id="opR2" type="number" value="10000"></label>
+        </div>
+        <button class="btn" id="opBtn">Calculate output</button>
+        <div id="opOut" class="result"></div>
+        <p class="small muted">Ideal op-amp assumptions. Real output is limited by supply rails and device specifications.</p>
+      </article>
+    </section>
+
+    <section id="filters" class="panel">
+      <p class="eyebrow">FIRST-ORDER RC FILTERS</p>
+      <h2>Filter Design Calculator</h2>
+      <article class="card">
+        <div class="fields">
+          <label>Filter type
+            <select id="filterType">
+              <option value="lp">RC Low-pass</option>
+              <option value="hp">RC High-pass</option>
+            </select>
+          </label>
+          <label>Resistance (Ω)<input id="filterR" type="number" value="10000"></label>
+          <label>Capacitance (F)<input id="filterC" type="number" value="0.0000001"></label>
+          <label>Input frequency (Hz)<input id="filterF" type="number" value="1000"></label>
+          <label>Input voltage (V RMS)<input id="filterV" type="number" value="1"></label>
+        </div>
+        <button class="btn" id="filterBtn">Calculate filter response</button>
+        <div id="filterOut" class="result"></div>
+        <p class="small muted">Ideal first-order RC calculation, not a full circuit simulation.</p>
+      </article>
+    </section>
+
+    <section id="circuits" class="panel">
+      <p class="eyebrow">INTERACTIVE CONCEPT DIAGRAM</p>
+      <h2>Circuit Visualizer</h2>
+      <article class="card">
+        <div class="fields">
+          <label>Circuit
+            <select id="circuitType">
+              <option value="series">Series resistor circuit</option>
+              <option value="divider">Voltage divider</option>
+              <option value="rc">RC low-pass concept</option>
+            </select>
+          </label>
+          <label>R1 (Ω)<input id="visR1" type="number" value="1000"></label>
+          <label>R2 (Ω)<input id="visR2" type="number" value="2000"></label>
+          <label>Supply (V)<input id="visV" type="number" value="12"></label>
+        </div>
+        <button class="btn" id="drawCircuitBtn">Update diagram</button>
+        <div id="circuitDrawing" class="diagram"></div>
+        <div id="circuitOut" class="result"></div>
+        <p class="small muted">Conceptual diagram only, not a validated circuit simulation.</p>
+      </article>
+    </section>
+
+    <section id="converter" class="panel">
+      <p class="eyebrow">FREQUENCY UNITS</p>
+      <h2>Frequency Converter</h2>
+      <article class="card narrow">
+        <label>Frequency value<input id="freqValue" type="number" value="1"></label>
+        <div class="fields">
+          <label>From
+            <select id="freqFrom">
+              <option value="1">Hz</option>
+              <option value="1e3">kHz</option>
+              <option value="1e6">MHz</option>
+              <option value="1e9">GHz</option>
+            </select>
+          </label>
+          <label>To
+            <select id="freqTo">
+              <option value="1e3">kHz</option>
+              <option value="1">Hz</option>
+              <option value="1e6">MHz</option>
+              <option value="1e9">GHz</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn" id="freqBtn">Convert frequency</button>
+        <div id="freqOut" class="result"></div>
+      </article>
+    </section>
+
+    <section id="components" class="panel">
+      <p class="eyebrow">QUICK REFERENCE</p>
+      <h2>Component Database</h2>
+      <article class="card">
+        <label>Search components
+          <input id="componentSearch" placeholder="Search 555, diode, transistor, ESP32...">
+        </label>
+        <div id="componentList" class="component-list"></div>
+      </article>
+    </section>
+
+    <section id="quiz" class="panel">
+      <p class="eyebrow">TEST YOUR FUNDAMENTALS</p>
+      <h2>ECE Quiz</h2>
+      <article class="card quiz-card">
+        <div class="quiz-meta">
+          <span id="quizProgress">Question 1</span>
+          <span id="quizScore">Score: 0</span>
+        </div>
+        <h3 id="quizQuestion"></h3>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizFeedback" class="result"></p>
+        <button id="nextQuestionBtn" class="btn" disabled>Next question</button>
+      </article>
+    </section>
+
+    <section id="history" class="panel">
+      <p class="eyebrow">SAVED LOCALLY IN THIS BROWSER</p>
+      <h2>Calculation History</h2>
+      <article class="card">
+        <div class="row-actions">
+          <button class="btn secondary" id="exportCsvBtn">Export CSV</button>
+          <button class="btn danger" id="clearHistoryBtn">Clear history</button>
+        </div>
+        <div id="historyList"></div>
+      </article>
+    </section>
+
+    <footer>Advanced ECE Toolkit 2.0 • Built with HTML, CSS and JavaScript</footer>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
